@@ -1,60 +1,45 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>V2V-V2I Dashboard - Prototype</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V2X Communication Dashboard</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <!-- Spline embed placeholder - replace with your published Spline scene URL -->
-  <!-- Example: <iframe src="https://my.spline.design/your-scene" frameborder="0" width="100%" height="450"></iframe> -->
 </head>
 <body>
-  <div class="spline-wrapper card">
-    <!-- Replace the iframe src with your Spline scene URL -->
-    <iframe id="splineFrame" src="" frameborder="0" width="100%" height="380" title="3D Login (Replace Spline URL)"></iframe>
-    <div class="spline-actions">
-      <button id="enterBtn">Enter Dashboard</button>
-    </div>
+  <!-- Login Page -->
+  <div id="login-page">
+    <h2>V2X Dashboard Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="login-msg"></p>
   </div>
 
-  <div id="app" class="hidden">
-    <header><h1>V2V & V2I Dashboard</h1></header>
-    <main class="container">
-      <section class="card telemetry">
-        <h2>Vehicle Telemetry</h2>
-        <table id="telemetryTable">
-          <thead><tr><th>Vehicle</th><th>Speed</th><th>Distance (m)</th><th>RSSI (dBm)</th><th>PDR</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </section>
+  <!-- Dashboard -->
+  <div id="dashboard" style="display:none;">
+    <h1>🚗 V2X Communication Dashboard</h1>
+    <p id="user-info"></p>
 
-      <section class="card status">
-        <h2>Toll Zone Status</h2>
-        <p id="tollStatus">Current Mode: <span id="tollMode">Class A (Normal)</span></p>
-        <div id="bars">
-          <div class="bar"><span>V2V:</span> <span id="v2vBar">Disconnected</span></div>
-          <div class="bar"><span>V2I:</span> <span id="v2iBar">Idle</span></div>
-        </div>
-      </section>
+    <!-- Vehicle Telemetry -->
+    <h2>Vehicle Telemetry</h2>
+    <table id="telemetry-table">
+      <tr>
+        <th>Vehicle ID</th><th>Speed (km/h)</th><th>Distance (m)</th>
+        <th>RSSI (dBm)</th><th>PDR</th>
+      </tr>
+    </table>
 
-      <section class="card charts">
-        <h2>RSSI vs Distance</h2>
-        <canvas id="rssiChart"></canvas>
-      </section>
+    <!-- Charts -->
+    <div class="charts">
+      <canvas id="rssiChart"></canvas>
+      <canvas id="pdrChart"></canvas>
+    </div>
 
-      <section class="card charts">
-        <h2>PDR vs Distance</h2>
-        <canvas id="pdrChart"></canvas>
-      </section>
-
-      <section class="card log">
-        <h2>Communication Log</h2>
-        <div id="logBox" class="logbox"></div>
-      </section>
-    </main>
-    <footer class="card">Prototype package - replace broker URL and Spline iframe before demo.</footer>
+    <!-- Logs -->
+    <h2>Communication Log</h2>
+    <div id="log-box"></div>
   </div>
 
   <script src="app.js"></script>
