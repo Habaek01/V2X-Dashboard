@@ -1,0 +1,59 @@
+[
+  {
+    "id": "1",
+    "type": "tab",
+    "label": "V2X Telemetry Flow",
+    "nodes": []
+  },
+  {
+    "id": "mqtt_in_node",
+    "type": "mqtt in",
+    "z": "1",
+    "name": "Telemetry In",
+    "topic": "v2x/+/telemetry",
+    "broker": "broker1",
+    "x": 160,
+    "y": 120,
+    "wires": [
+      [
+        "parse_node"
+      ]
+    ]
+  },
+  {
+    "id": "parse_node",
+    "type": "function",
+    "z": "1",
+    "name": "Parse Telemetry",
+    "func": "try{ msg.payload = JSON.parse(msg.payload); }catch(e){ /* pass */ };\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "x": 360,
+    "y": 120,
+    "wires": [
+      [
+        "debug_node"
+      ]
+    ]
+  },
+  {
+    "id": "debug_node",
+    "type": "debug",
+    "z": "1",
+    "name": "Telemetry Debug",
+    "active": true,
+    "x": 560,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "broker1",
+    "type": "mqtt-broker",
+    "z": "",
+    "name": "EMQX Public",
+    "broker": "broker.emqx.io",
+    "port": "1883",
+    "clientid": "",
+    "usetls": false
+  }
+]
